@@ -32,6 +32,12 @@ html[data-section="conferences"] {
   --section-accent-decoration: rgba(248, 196, 139, 0.55);
 }
 
+html[data-section="book"] {
+  --section-accent: #7b4eb2;
+  --section-accent-text: #ffffff;
+  --section-accent-decoration: rgba(123, 78, 178, 0.5);
+}
+
 html[data-theme="dark"] {
   --bg: #11110f;
   --surface: #191917;
@@ -61,6 +67,12 @@ html[data-theme="dark"][data-section="conferences"] {
   --section-accent: #f7c78f;
   --section-accent-text: #4f3212;
   --section-accent-decoration: rgba(247, 199, 143, 0.72);
+}
+
+html[data-theme="dark"][data-section="book"] {
+  --section-accent: #b889e8;
+  --section-accent-text: #24142f;
+  --section-accent-decoration: rgba(184, 137, 232, 0.72);
 }
 
 html {
@@ -503,6 +515,85 @@ nav {
   stroke: currentColor;
 }
 
+#book.tab-pane.active {
+  display: block;
+}
+
+.book-feature {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  border: 0.5px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.book-cover-link {
+  display: block;
+  max-width: 470px;
+  margin: 0 auto;
+}
+
+.book-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.book-copy {
+  max-width: 700px;
+}
+
+.book-eyebrow {
+  margin: 0 0 0.6rem;
+  color: var(--section-accent);
+  font-size: 0.75rem;
+  font-weight: 750;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.book-copy h2 {
+  margin: 0;
+  color: var(--text);
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: clamp(2.2rem, 5vw, 4.2rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+}
+
+.book-subtitle {
+  margin: 0.8rem 0 1.5rem;
+  color: var(--section-accent);
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+
+.book-copy > p:not(.book-eyebrow, .book-subtitle) {
+  color: var(--card-text);
+}
+
+.book-link {
+  display: inline-flex;
+  gap: 0.45rem;
+  align-items: center;
+  margin-top: 0.4rem;
+  padding: 0.7rem 1rem;
+  border-radius: 999px;
+  background: var(--section-accent);
+  color: var(--section-accent-text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.book-link:hover {
+  color: var(--section-accent-text);
+  text-decoration: none;
+}
+
 .site-footer {
   margin-top: 4rem;
   padding: 1.5rem 1.25rem 2rem;
@@ -551,6 +642,15 @@ nav {
 
   .hero-title {
     font-size: clamp(3rem, 18vw, 4.6rem);
+  }
+
+  .book-feature {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+
+  .book-cover-link {
+    max-width: 360px;
   }
 
   .tag-filter-bar {

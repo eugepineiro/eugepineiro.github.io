@@ -60,6 +60,7 @@ function curateHighlights() {
   var speechTitle = 'Speech to Text';
   var octTitle = 'A Transformer-Based Anomaly Detection System for OCT Image Embeddings';
   var vaeTitle = 'Variational Autoencoder as a Data Augmentation tool for Confocal Microscopy Images';
+  var bookTitle = 'Artificializando la Inteligencia: La búsqueda por sintetizar la inteligencia';
 
   if (!hasTitle(highlights, speechTitle) && projectsRow) {
     var speechFromProjects = Array.from(projectsRow.querySelectorAll(':scope > .col')).find(function (col) {
@@ -76,11 +77,12 @@ function curateHighlights() {
 
   var oct = findByTitle(octTitle);
   var vae = findByTitle(vaeTitle);
+  var book = findByTitle(bookTitle);
   var speech = findByTitle(speechTitle);
 
   var remaining = highlights.filter(function (col) {
     var t = titleOf(col);
-    return t !== octTitle && t !== vaeTitle && t !== speechTitle;
+    return t !== octTitle && t !== vaeTitle && t !== bookTitle && t !== speechTitle;
   });
 
   var ordered = [];
@@ -90,8 +92,8 @@ function curateHighlights() {
   if (vae) {
     ordered.push(vae);
   }
-  if (remaining.length) {
-    ordered.push(remaining.shift());
+  if (book) {
+    ordered.push(book);
   }
   if (speech) {
     ordered.push(speech);
@@ -706,6 +708,7 @@ function setupTagFiltering() {
 
   var filterByPane = {};
   var showAllByPane = {};
+  var filterBar = filter.closest('.tag-filter-bar');
 
   function renderFilter(pane, selectedTags) {
     populateTagFilter(filter, pane, selectedTags, Boolean(showAllByPane[pane.id]), function (value) {
@@ -738,6 +741,9 @@ function setupTagFiltering() {
     }
 
     applySectionAccent(pane);
+    if (filterBar) {
+      filterBar.style.display = pane.querySelector('.card') ? '' : 'none';
+    }
     var selected = filterByPane[pane.id] || [];
     renderFilter(pane, selected);
     applyTagFilter(pane, selected);

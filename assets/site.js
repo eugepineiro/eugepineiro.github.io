@@ -759,7 +759,7 @@ function setupTagFiltering() {
   });
 }
 
-function makeProjectCardsClickable() {
+function makeLinkedCardsClickable() {
   var cards = Array.from(document.querySelectorAll('.card'));
 
   cards.forEach(function (card) {
@@ -771,8 +771,9 @@ function makeProjectCardsClickable() {
     var linkText = (link.textContent || '').trim().toLowerCase();
     var isProject = /see project/.test(linkText);
     var isPublication = /see publication/.test(linkText);
+    var isConference = /see conference/.test(linkText);
 
-    if (!isProject && !isPublication) {
+    if (!isProject && !isPublication && !isConference) {
       return;
     }
 
@@ -810,6 +811,6 @@ document.addEventListener('DOMContentLoaded', function () {
   enforceHighlightTags();
   enforceSpeechNlpTagInProjects();
   sortCardTagsAlphabetically();
-  makeProjectCardsClickable();
+  makeLinkedCardsClickable();
   setupTagFiltering();
 });

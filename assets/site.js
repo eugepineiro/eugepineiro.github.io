@@ -759,6 +759,190 @@ function setupTagFiltering() {
   });
 }
 
+function setupUpdatesCarousel() {
+  var carousel = document.querySelector('[data-updates-carousel]');
+  if (!carousel) {
+    return;
+  }
+
+  var track = carousel.querySelector('.updates-track');
+  var previousButton = carousel.querySelector('.updates-control-prev');
+  var nextButton = carousel.querySelector('.updates-control-next');
+  var toggleButton = carousel.querySelector('.updates-control-toggle');
+  var status = carousel.querySelector('.updates-status');
+  var cards = track ? Array.from(track.querySelectorAll('.update-card')) : [];
+
+  if (!track || !previousButton || !nextButton || !toggleButton || !cards.length) {
+    return;
+  }
+
+  var scrollFrame = null;
+  var autoplayTimer = null;
+  var autoplayDelay = 5000;
+  var userPaused = false;
+  var reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var hoverQuery = window.matchMedia('(hover: hover)');
+
+  function getStep() {
+    if (cards.length > 1) {
+      return cards[1].offsetLeft - cards[0].offsetLeft;
+    }
+    return cards[0].getBoundingClientRect().width;
+  }
+
+  function getCurrentIndex() {
+    var position = track.scrollLeft;
+    var trackRect = track.getBoundingClientRect();
+    var closestIndex = 0;
+    var closestDistance = Infinity;
+
+    cards.forEach(function (card, index) {
+      var cardPosition = card.getBoundingClientRect().left - trackRect.left + position;
+      var distance = Math.abs(cardPosition - position);
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closestIndex = index;
+      }
+    });
+
+    return closestIndex;
+  }
+
+  function updateControls(announce) {
+    var maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    var currentIndex = getCurrentIndex();
+    var isStatic = maxScroll <= 2;
+
+    carousel.classList.toggle('is-static', isStatic);
+    previousButton.disabled = isStatic || track.scrollLeft <= 2;
+    nextButton.disabled = isStatic || track.scrollLeft >= maxScroll - 2;
+
+    if (announce && status) {
+      status.textContent = 'Update ' + (currentIndex + 1) + ' of ' + cards.length;
+    }
+  }
+
+  function move(direction, announce) {
+    var reduceMotion = reducedMotionQuery.matches;
+    track.scrollBy({
+      left: getStep() * direction,
+      behavior: reduceMotion ? 'auto' : 'smooth'
+    });
+    window.setTimeout(function () {
+      updateControls(Boolean(announce));
+    }, reduceMotion ? 0 : 350);
+  }
+
+  function clearAutoplay() {
+    if (autoplayTimer !== null) {
+      window.clearTimeout(autoplayTimer);
+      autoplayTimer = null;
+    }
+  }
+
+  function updateAutoplayControl() {
+    var unavailable = reducedMotionQuery.matches || cards.length < 2;
+    carousel.classList.toggle('autoplay-unavailable', unavailable);
+    carousel.classList.toggle('is-paused', userPaused);
+    toggleButton.setAttribute('aria-label', userPaused ? 'Resume automatic carousel' : 'Pause automatic carousel');
+  }
+
+  function canAutoplay() {
+    var hasOverflow = track.scrollWidth - track.clientWidth > 2;
+    return hasOverflow &&
+      !reducedMotionQuery.matches &&
+      !userPaused &&
+      !document.hidden &&
+      !(hoverQuery.matches && carousel.matches(':hover')) &&
+      !carousel.contains(document.activeElement);
+  }
+
+  function scheduleAutoplay() {
+    clearAutoplay();
+    updateAutoplayControl();
+    if (!canAutoplay()) {
+      return;
+    }
+
+    autoplayTimer = window.setTimeout(function () {
+      var maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      if (track.scrollLeft >= maxScroll - 2) {
+        track.scrollTo({
+          left: 0,
+          behavior: reducedMotionQuery.matches ? 'auto' : 'smooth'
+        });
+        window.setTimeout(function () {
+          updateControls(false);
+        }, reducedMotionQuery.matches ? 0 : 350);
+      } else {
+        move(1, false);
+      }
+      scheduleAutoplay();
+    }, autoplayDelay);
+  }
+
+  previousButton.addEventListener('click', function () {
+    move(-1, true);
+    scheduleAutoplay();
+  });
+
+  nextButton.addEventListener('click', function () {
+    move(1, true);
+    scheduleAutoplay();
+  });
+
+  toggleButton.addEventListener('click', function () {
+    userPaused = !userPaused;
+    scheduleAutoplay();
+  });
+
+  track.addEventListener('scroll', function () {
+    if (scrollFrame !== null) {
+      return;
+    }
+    scrollFrame = window.requestAnimationFrame(function () {
+      updateControls(false);
+      scrollFrame = null;
+    });
+  }, { passive: true });
+
+  track.addEventListener('keydown', function (event) {
+    if (event.target !== track || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) {
+      return;
+    }
+    event.preventDefault();
+    move(event.key === 'ArrowLeft' ? -1 : 1, true);
+    scheduleAutoplay();
+  });
+
+  carousel.addEventListener('mouseenter', clearAutoplay);
+  carousel.addEventListener('mouseleave', scheduleAutoplay);
+  carousel.addEventListener('focusin', clearAutoplay);
+  carousel.addEventListener('focusout', function () {
+    window.setTimeout(scheduleAutoplay, 0);
+  });
+  track.addEventListener('pointerdown', clearAutoplay);
+  track.addEventListener('pointerup', scheduleAutoplay);
+  track.addEventListener('wheel', scheduleAutoplay, { passive: true });
+
+  document.addEventListener('visibilitychange', scheduleAutoplay);
+
+  if (typeof reducedMotionQuery.addEventListener === 'function') {
+    reducedMotionQuery.addEventListener('change', scheduleAutoplay);
+  } else if (typeof reducedMotionQuery.addListener === 'function') {
+    reducedMotionQuery.addListener(scheduleAutoplay);
+  }
+
+  window.addEventListener('resize', function () {
+    updateControls(false);
+    scheduleAutoplay();
+  });
+
+  updateControls(false);
+  updateAutoplayControl();
+  scheduleAutoplay();
+}
+
 function makeLinkedCardsClickable() {
   var cards = Array.from(document.querySelectorAll('.card'));
 
@@ -811,6 +995,7 @@ document.addEventListener('DOMContentLoaded', function () {
   enforceHighlightTags();
   enforceSpeechNlpTagInProjects();
   sortCardTagsAlphabetically();
+  setupUpdatesCarousel();
   makeLinkedCardsClickable();
   setupTagFiltering();
 });

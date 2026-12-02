@@ -175,7 +175,7 @@ button:focus-visible {
 .hero-title {
   color: var(--text) !important;
   font-family: Georgia, "Times New Roman", Times, serif;
-  font-size: clamp(3.6rem, 12vw, 8rem);
+  font-size: clamp(3.25rem, 10vw, 6.8rem);
   font-weight: 700;
   letter-spacing: -0.055em;
   line-height: 0.92;
@@ -298,6 +298,268 @@ nav {
 
 .tab-icon {
   display: none;
+}
+
+.latest-updates,
+.featured-work-title {
+  grid-column: 1 / -1;
+}
+
+.latest-updates {
+  width: min(100%, 1120px);
+  min-width: 0;
+  margin: 0 auto clamp(1.35rem, 2.5vw, 2rem);
+  padding: clamp(1rem, 2vw, 1.4rem);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  overflow: hidden;
+}
+
+.latest-updates-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.latest-updates-eyebrow {
+  margin: 0 0 0.2rem;
+  color: var(--section-accent);
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.latest-updates h2,
+.featured-work-title {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.latest-updates-actions,
+.updates-controls {
+  display: flex;
+  align-items: center;
+}
+
+.latest-updates-actions {
+  gap: 1rem;
+}
+
+.updates-controls {
+  gap: 0.4rem;
+}
+
+.updates-control {
+  display: inline-grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  transition: border-color 0.18s ease, color 0.18s ease, opacity 0.18s ease;
+}
+
+.updates-control:not(:disabled):hover {
+  border-color: var(--section-accent);
+  color: var(--section-accent);
+}
+
+.updates-control:disabled {
+  cursor: default;
+  opacity: 0.3;
+}
+
+.updates-control svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.updates-icon-play {
+  display: none;
+}
+
+.latest-updates.is-paused .updates-icon-pause {
+  display: none;
+}
+
+.latest-updates.is-paused .updates-icon-play {
+  display: block;
+}
+
+.latest-updates.autoplay-unavailable .updates-control-toggle {
+  display: none;
+}
+
+.latest-updates.is-static .updates-controls {
+  display: none;
+}
+
+.updates-view-all {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.updates-view-all:hover {
+  color: var(--section-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.updates-track {
+  display: grid;
+  grid-auto-columns: 100%;
+  grid-auto-flow: column;
+  gap: 1rem;
+  min-width: 0;
+  padding: 0.15rem 0 0.5rem;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-behavior: smooth;
+  scroll-snap-type: inline mandatory;
+  scrollbar-width: none;
+}
+
+.updates-track::-webkit-scrollbar {
+  display: none;
+}
+
+.updates-track:focus-visible {
+  border-radius: 12px;
+  outline: 2px solid var(--section-accent);
+  outline-offset: 4px;
+}
+
+.update-card {
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.update-card-link {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100%;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.update-card-link:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.update-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: #12191b;
+  overflow: hidden;
+}
+
+.update-media svg,
+.update-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.update-card-link:hover .update-media svg,
+.update-card-link:hover .update-media img {
+  transform: scale(1.025);
+}
+
+.update-media-label {
+  position: absolute;
+  right: 0.65rem;
+  bottom: 0.65rem;
+  padding: 0.28rem 0.55rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  background: rgba(10, 14, 15, 0.72);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  backdrop-filter: blur(8px);
+}
+
+.update-media-book {
+  background: #18244b;
+}
+
+.update-media-book img {
+  object-position: center 34%;
+}
+
+.update-media-cbms-2025 img {
+  object-position: center 18%;
+}
+
+.update-card-copy {
+  display: flex;
+  flex-direction: column;
+  padding: 0.85rem 0.15rem 0;
+}
+
+.update-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.35rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.update-card-copy h3 {
+  margin: 0 0 0.35rem;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 750;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
+.update-card-copy > p:last-of-type {
+  margin: 0 0 0.65rem;
+  color: var(--card-text);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.update-card-cta {
+  margin-top: auto;
+  color: var(--section-accent);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.featured-work-title {
+  margin-top: 0.25rem;
+  margin-bottom: 0.35rem;
+  font-size: clamp(1.3rem, 2vw, 1.65rem);
 }
 
 .tag-filter-bar {
@@ -608,11 +870,19 @@ nav {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.1rem;
   }
+
+  .updates-track {
+    grid-auto-columns: calc((100% - 1rem) / 2);
+  }
 }
 
 @media (min-width: 1120px) {
   .tab-content > .tab-pane.active {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .updates-track {
+    grid-auto-columns: calc((100% - 2rem) / 3);
   }
 }
 
@@ -641,7 +911,17 @@ nav {
   }
 
   .hero-title {
-    font-size: clamp(3rem, 18vw, 4.6rem);
+    font-size: clamp(2.75rem, 15vw, 4rem);
+  }
+
+  .latest-updates-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .latest-updates-actions {
+    justify-content: space-between;
+    width: 100%;
   }
 
   .book-feature {
